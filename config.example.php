@@ -6,6 +6,8 @@
  */
 
 return [
+    // The course is over; new web checkout requests are disabled by default.
+    'checkout_enabled' => false,
     // true — Tochka sandbox with test data, no real money.
     'sandbox' => false,
     // JWT key from the Tochka internet bank: Сервисы → Интеграции и API → JWT-ключи.
