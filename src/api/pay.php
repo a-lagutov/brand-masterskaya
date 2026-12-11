@@ -18,6 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond_json(405, ['error' => 'Method not allowed']);
 }
 
+if ((config()['checkout_enabled'] ?? false) !== true) {
+    respond_json(403, ['error' => 'Онлайн-оплата закрыта. За записями обратитесь к менеджеру.']);
+}
+
 $input = json_decode((string) file_get_contents('php://input'), true);
 if (!is_array($input)) {
     respond_json(400, ['error' => 'Некорректный запрос']);

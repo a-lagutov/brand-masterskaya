@@ -55,9 +55,6 @@
     />
     <link rel="stylesheet" href="scss/main.scss" />
     <script>
-      // Prices stay hidden until src/js/app.js loads the current ones; shown after 3 s regardless.
-      document.documentElement.classList.add('prices-loading');
-      setTimeout(() => document.documentElement.classList.remove('prices-loading'), 3000);
       // The page stays hidden until its fonts have loaded, so text never changes font in view;
       // shown after 3 s regardless, so a slow or failed font never blocks the page.
       document.documentElement.classList.add('fonts-loading');
@@ -82,9 +79,9 @@
         <a class="header__link" href="#approach">Подход</a
         ><a class="header__link" href="#program">Программа</a
         ><a class="header__link" href="#authors">Авторы</a
-        ><a class="header__link" href="#pricing">Стоимость</a>
+        ><a class="header__link" href="#pricing">Записи лекций</a>
       </nav>
-      <a class="header__cta" href="#pricing">В мастерскую <span>↗</span></a
+      <a class="header__cta" href="#pricing">Записи лекций <span>↗</span></a
       ><button
         class="header__toggle"
         aria-expanded="false"
@@ -98,9 +95,12 @@
       <a class="mobile-nav__link" href="#approach">Подход</a
       ><a class="mobile-nav__link" href="#program">Программа</a
       ><a class="mobile-nav__link" href="#authors">Авторы</a
-      ><a class="mobile-nav__link" href="#pricing">Стоимость</a>
+      ><a class="mobile-nav__link" href="#pricing">Записи лекций</a>
       <div class="mobile-nav__contacts">
-        <a class="mobile-nav__link mobile-nav__contact" href="mailto:contact@brandmasterskaya.ru"
+        <a
+          class="mobile-nav__link mobile-nav__contact"
+          href="mailto:contact@brandmasterskaya.ru"
+          data-contact="email"
           >contact@brandmasterskaya.ru</a
         ><a
           class="mobile-nav__link mobile-nav__contact"
@@ -129,11 +129,11 @@
               Прикладной опыт лидеров рынка <br />в создании и управлении брендами
             </p>
             <p class="hero__date">
-              <span class="hero__date-label">Старт мастерской</span
+              <span class="hero__date-label">Мастерская стартовала</span
               ><time class="hero__date-value" datetime="2026-11-07">7 ноября 2026</time>
             </p>
             <a class="button button--primary hero__button" href="#pricing"
-              >Выбрать формат участия <span class="button__icon">↗</span></a
+              >Купить записи лекций <span class="button__icon">↗</span></a
             >
           </div>
           <div class="hero__art">
@@ -649,16 +649,7 @@
                   </div>
                 </div>
               </div>
-              <p class="electives__foot">
-                2 лекции + 2 Q&amp;A-сессии
-                <strong class="electives__total"
-                  >+ {{price:director}} <span class="ruble">₽</span></strong
-                >
-              </p>
-              <button type="button" class="button button--primary button--elective">
-                <span class="button__label">Добавить факультатив к формату «{{title:work}}»</span
-                ><span class="button__icon" aria-hidden="true">↗</span>
-              </button>
+              <p class="electives__foot">2 лекции + 2 Q&amp;A-сессии</p>
             </div>
           </div>
         </div>
@@ -708,90 +699,34 @@
           </article>
         </div>
       </section>
-      <section id="pricing" class="pricing-section">
+      <section id="pricing" class="pricing-section" aria-labelledby="recordings-title">
         <div class="wrap">
           <div class="section-heading">
             <div class="section-heading__main section-heading__main--pricing">
-              <span class="eyebrow section-heading__eyebrow">06 / УЧАСТИЕ</span>
-              <h2 class="section-heading__title">Выбери свой формат <br />работы в мастерской:</h2>
+              <span class="eyebrow section-heading__eyebrow">06 / ЗАПИСИ</span>
+              <h2 class="section-heading__title" id="recordings-title">Купить записи лекций</h2>
             </div>
             <p class="section-heading__lead">
-              Доступ к системе и инструментам <br />или работа над своим брендом <br />с обратной
-              связью авторов.
+              Мастерская завершилась. Чтобы узнать стоимость и купить записи лекций, напишите или
+              позвоните менеджеру.
             </p>
           </div>
-          <div class="pricing-section__cards">
-            <article class="price-card">
-              <div class="price-card__top">
-                <span class="eyebrow price-card__eyebrow">ФОРМАТ 01</span
-                ><span class="price-card__badge">ДЛЯ САМОСТОЯТЕЛЬНОЙ РАБОТЫ</span>
-              </div>
-              <h3 class="price-card__title">{{title:watch}}</h3>
-              <p class="price-card__intro">
-                Для тех, кому нужен доступ к системе, способу мышления и рабочим приёмам.
-              </p>
-              <div class="price-card__price">
-                {{price:watch}} <span class="price-card__currency ruble">₽</span>
-              </div>
-              <a href="#enroll" class="button button--outline price-card__button" data-plan="watch"
-                >Выбрать формат <span class="button__icon">↗</span></a
-              >
-              <ul class="price-card__features">
-                <li class="price-card__feature">5 живых лекций мастерской</li>
-                <li class="price-card__feature">Инструменты и рабочая тетрадь</li>
-                <li class="price-card__feature">Неограниченный доступ к записям</li>
-                <li class="price-card__feature">
-                  Система разработки бренда для самостоятельного применения
-                </li>
-              </ul>
-              <p class="price-card__note">Без участия в Q&amp;A и разбора собственного проекта.</p>
-            </article>
-            <article class="price-card price-card--recommended">
-              <div class="price-card__top">
-                <span class="eyebrow price-card__eyebrow">ФОРМАТ 02 / ОСНОВНОЙ</span
-                ><span class="price-card__places price-card__badge">20 МЕСТ</span>
-              </div>
-              <h3 class="price-card__title">{{title:work}}</h3>
-              <p class="price-card__intro">
-                Приносите свой бренд или клиентский проект и шесть недель работаете вместе с нами.
-              </p>
-              <div class="price-card__price">
-                {{price:work}} <span class="price-card__currency ruble">₽</span>
-              </div>
-              <a href="#enroll" class="button button--primary price-card__button" data-plan="work"
-                >Начать свою работу <span class="button__icon">↗</span></a
-              >
-              <ul class="price-card__features">
-                <li class="price-card__feature">Всё из формата «{{title:watch}}»</li>
-                <li class="price-card__feature">5 рабочих Q&amp;A-сессий с авторами</li>
-                <li class="price-card__feature">Задания между сессиями с разборами</li>
-                <li class="price-card__feature">Закрытая группа потока</li>
-                <li class="price-card__feature">Финальная презентация с обратной связью</li>
-              </ul>
-              <p class="price-card__note">
-                На выходе — собственная бренд-стратегия и подробный план её активации и управления.
-              </p>
-            </article>
-          </div>
-          <div class="pricing-addendum">
-            <span class="pricing-addendum__plus" aria-hidden="true">+</span>
-            <p class="pricing-addendum__text">
-              К рабочему формату можно добавить факультатив: <br /><strong
-                class="pricing-addendum__strong"
-                >«{{title:director}}»</strong
-              >
-              или <strong class="pricing-addendum__strong">«{{title:business}}»</strong>.
-            </p>
-            <b class="pricing-addendum__price"
-              >{{price:director}} <span class="ruble">₽</span
-              ><small class="pricing-addendum__small">за каждый факультатив</small></b
-            ><button
-              type="button"
-              class="button button--primary button--elective pricing-addendum__button"
+          <div class="pricing-section__contacts">
+            <a
+              class="button button--primary"
+              href="https://t.me/brandmasterskaya"
+              data-contact="telegram"
+              >@brandmasterskaya</a
             >
-              <span class="button__label">Добавить факультатив к формату «{{title:work}}»</span
-              ><span class="button__icon" aria-hidden="true">↗</span>
-            </button>
+            <a
+              class="button button--outline"
+              href="mailto:contact@brandmasterskaya.ru"
+              data-contact="email"
+              >contact@brandmasterskaya.ru</a
+            >
+            <a class="button button--outline" href="tel:+79150446975" data-contact="phone"
+              >+7 915 044-69-75</a
+            >
           </div>
         </div>
       </section>
@@ -821,11 +756,11 @@
           </details>
           <details class="accordion faq__item">
             <summary class="accordion__summary faq__question">
-              Будут ли записи?<span class="accordion__expand"></span>
+              Как купить записи лекций?<span class="accordion__expand"></span>
             </summary>
             <p class="faq__answer">
-              Оба формата включают неограниченный доступ к записям лекций, инструменты и рабочую
-              тетрадь.
+              Свяжитесь с менеджером:
+              <a class="text-link" href="#pricing">контакты для покупки записей</a>.
             </p>
           </details>
           <details class="accordion faq__item">
@@ -838,12 +773,9 @@
           </details>
           <details class="accordion faq__item">
             <summary class="accordion__summary faq__question">
-              Когда начинается программа?<span class="accordion__expand"></span>
+              Когда проходила мастерская?<span class="accordion__expand"></span>
             </summary>
-            <p class="faq__answer">
-              Старт мастерской — 7 ноября 2026 года. Лекции и обсуждения проходят по субботам.
-              Точное время встреч будет объявлено отдельно.
-            </p>
+            <p class="faq__answer">Мастерская началась 7 ноября 2026 года и уже завершилась.</p>
           </details>
         </div>
       </section>
@@ -853,7 +785,7 @@
             >Два автора. Два взгляда. Одна мастерская.</span
           >
           <div class="final-section__cta-box">
-            <a href="#pricing" class="final-section__cta" aria-label="Выбрать формат участия">↗</a>
+            <a href="#pricing" class="final-section__cta" aria-label="Купить записи лекций">↗</a>
           </div>
           <p class="final-section__text">Антон Аверьянов &amp; Михаил Чернышев</p>
         </div>
@@ -886,229 +818,7 @@
       </div>
       <a class="footer__link footer__up" href="#">Наверх ↑</a>
     </footer>
-    <dialog class="enroll" id="enroll" aria-labelledby="enroll-title">
-      <button class="enroll__close" aria-label="Закрыть">×</button
-      ><span class="eyebrow">ВАШЕ УЧАСТИЕ</span>
-      <h2 class="enroll__title" id="enroll-title">Соберите свой формат.</h2>
-      <form class="form" id="application" novalidate>
-        <div class="form__progress">
-          <p class="form__progress-label" id="progress-label" aria-live="polite">
-            Шаг <span id="progress-current">1</span> из 2 ·
-            <span id="progress-title">Программа</span>
-          </p>
-          <div
-            class="form__progress-bar"
-            role="progressbar"
-            aria-valuemin="1"
-            aria-valuemax="2"
-            aria-valuenow="1"
-            aria-labelledby="progress-label"
-          >
-            <span class="form__progress-fill"></span>
-          </div>
-        </div>
-        <div class="form__step" data-step="1">
-          <div class="form__body">
-            <div class="field field--static">
-              <select class="field__select" id="plan" name="plan">
-                <option value="watch">{{title:watch}} — {{amount:watch}} ₽</option>
-                <option value="work">{{title:work}} — {{amount:work}} ₽</option>
-              </select>
-              <label class="field__label" for="plan">Основная программа</label>
-            </div>
-            <fieldset id="extra-options" hidden disabled="">
-              <legend>Добавить факультатив</legend>
-              <label class="option"
-                ><input class="checkbox" type="checkbox" name="director" /><span
-                  class="option__text"
-                  ><span>{{title:director}}</span
-                  ><span class="option__price"
-                    >+ {{price:director}} <span class="ruble">₽</span></span
-                  ></span
-                ></label
-              ><label class="option"
-                ><input class="checkbox" type="checkbox" name="business" /><span
-                  class="option__text"
-                  ><span>{{title:business}}</span
-                  ><span class="option__price"
-                    >+ {{price:business}} <span class="ruble">₽</span></span
-                  ></span
-                ></label
-              >
-            </fieldset>
-            <div class="promo">
-              <div class="promo__row">
-                <div class="field promo__field">
-                  <input
-                    class="field__input"
-                    id="app-promo"
-                    name="promoCode"
-                    autocapitalize="characters"
-                    autocomplete="off"
-                    spellcheck="false"
-                    placeholder="Если есть"
-                    maxlength="32"
-                  />
-                  <label class="field__label" for="app-promo">Промокод</label>
-                </div>
-                <button class="button promo__button form__secondary" type="button" id="apply-promo">
-                  Применить
-                </button>
-              </div>
-              <p class="promo__status" id="promo-status" role="status"></p>
-            </div>
-          </div>
-          <div class="form__footer">
-            <div class="form__total">
-              <span>Стоимость участия</span
-              ><output class="form__total-value" id="total" aria-live="polite"
-                >{{amount:watch}} <span class="ruble">₽</span></output
-              >
-            </div>
-            <button class="button button--primary form__cta" type="button" id="step-next">
-              Продолжить
-              <span class="button__arrow button__arrow--next button__icon">↗</span>
-            </button>
-          </div>
-        </div>
-        <div class="form__step" data-step="2" hidden>
-          <div class="form__body">
-            <div class="form__group">
-              <div class="field">
-                <input
-                  class="field__input"
-                  id="app-name"
-                  name="name"
-                  autocomplete="name"
-                  placeholder="Как к вам обращаться"
-                  required
-                  maxlength="100"
-                />
-                <label class="field__label" for="app-name">Ваше имя</label>
-              </div>
-              <div class="field">
-                <input
-                  class="field__input"
-                  id="app-email"
-                  name="email"
-                  type="email"
-                  inputmode="email"
-                  autocomplete="email"
-                  autocapitalize="off"
-                  spellcheck="false"
-                  placeholder="you@example.com"
-                  required
-                  maxlength="160"
-                />
-                <label class="field__label" for="app-email">Email</label>
-                <ul class="dropdown" id="email-suggestions" role="listbox" hidden></ul>
-              </div>
-              <div class="field field--static">
-                <div class="phone">
-                  <span class="phone__prefix">@</span
-                  ><input
-                    class="phone__input"
-                    id="app-telegram"
-                    name="telegram"
-                    autocapitalize="off"
-                    spellcheck="false"
-                    placeholder="username"
-                    required
-                    maxlength="64"
-                  />
-                </div>
-                <label class="field__label" for="app-telegram">Telegram</label>
-              </div>
-            </div>
-            <div class="form__group">
-              <div class="field field--static">
-                <select
-                  class="field__select"
-                  id="app-country"
-                  name="country"
-                  autocomplete="country"
-                  data-search="Поиск страны"
-                  required
-                ></select>
-                <label class="field__label" for="app-country">Страна</label>
-              </div>
-              <div class="field field--static">
-                <div class="phone">
-                  <span class="phone__code"
-                    >+<input
-                      class="phone__input phone__code-input"
-                      id="app-dial-code"
-                      type="tel"
-                      inputmode="numeric"
-                      autocomplete="off"
-                      aria-label="Код страны"
-                      value="7"
-                      maxlength="3"
-                      required /></span
-                  ><input
-                    class="phone__input"
-                    id="app-phone"
-                    name="phone"
-                    type="tel"
-                    inputmode="tel"
-                    autocomplete="tel-national"
-                    placeholder="900 000 00 00"
-                    required
-                    maxlength="24"
-                  />
-                </div>
-                <label class="field__label" for="app-phone">Телефон</label>
-              </div>
-            </div>
-            <label class="consent"
-              ><input class="checkbox" type="checkbox" name="consent" required />
-              <span
-                >Даю
-                <a class="text-link" href="privacy.html#consent" target="_blank"
-                  >согласие на обработку персональных данных</a
-                ></span
-              ></label
-            >
-            <p class="form__note">
-              Оплата картой, через СБП или частями в Долями на странице банка Точка. После оплаты
-              пришлём на почту ссылку на Telegram-бота для завершения регистрации. Оплачивая
-              участие, вы принимаете условия
-              <a class="text-link" href="oferta.html" target="_blank">договора-оферты</a>.
-            </p>
-            <p class="form__status" id="form-status" role="status"></p>
-          </div>
-          <div class="form__footer">
-            <div class="form__total form__total--recap">
-              <span>Стоимость участия</span
-              ><output class="form__total-value" id="total-recap" aria-live="polite"></output>
-            </div>
-            <div class="form__actions">
-              <button class="button form__secondary form__back" type="button" id="step-back">
-                <span class="button__arrow button__arrow--back button__icon">↗</span>
-                Назад
-              </button>
-              <button class="button button--primary form__pay" type="submit">
-                <span class="button__label button__label--full">Перейти к оплате</span
-                ><span class="button__label button__label--short">К оплате</span>
-                <span class="button__icon">↗</span>
-              </button>
-            </div>
-            <button
-              class="button form__cta form__secondary"
-              type="submit"
-              name="method"
-              value="dolyame"
-              id="pay-dolyame"
-              hidden
-            >
-              Оплатить частями в Долями <span class="button__icon">↗</span>
-            </button>
-          </div>
-        </div>
-      </form>
-    </dialog>
     <script src="js/app.js"></script>
-    <script src="js/select.js"></script>
     <script src="js/contacts.js"></script>
   </body>
 </html>
